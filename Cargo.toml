@@ -11,7 +11,14 @@ path = "src/lib.rs"
 name = "celery-bench"
 path = "src/main.rs"
 
+[features]
+pq-tls = ["bench_tls/aws-lc"]
+
+[patch.crates-io]
+tokio-rustls = { path = "tls-transport" }
+
 [dependencies]
+bench_tls = { package = "tokio-rustls", path = "tls-transport" }
 # No official Rust client exists for Celery/kombu (the closest, `rusty-celery`, is an
 # unofficial, largely dormant community crate) — we implement kombu's Redis transport
 # wire protocol directly against the `redis` crate for fidelity. See README "Protocol
